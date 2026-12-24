@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: spotter-routeguard
+    name: truck-routing
     runtime: python
     plan: free
     buildCommand: "./build.sh"

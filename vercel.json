@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "name": "truck-routing",
   "services": {
     "frontend": {
       "root": "frontend",
