@@ -64,10 +64,13 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "routeguard.wsgi.application"
 
+ON_VERCEL = bool(os.getenv("VERCEL"))
+DB_PATH = Path("/tmp/db.sqlite3") if ON_VERCEL else (BASE_DIR / "db.sqlite3")
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "NAME": DB_PATH,
     }
 }
 
@@ -111,6 +114,7 @@ CSRF_TRUSTED_ORIGINS = [
     "http://127.0.0.1:3000",
     "https://*.onrender.com",
     "https://*.up.railway.app",
+    "https://*.vercel.app",
 ]
 
 REST_FRAMEWORK = {
