@@ -361,12 +361,20 @@ def api_not_found_view(request, exception=None):
 
 
 def spa_fallback_view(request, path: str = ""):
-    dist_dir = settings.FRONTEND_DIST_DIR
-    if path and (dist_dir / path).is_file():
-        return FileResponse(open(dist_dir / path, "rb"))
+    import mimetypes
+
+    dist_dir = settings.FRONTEND_DIST_DIR.resolve()
+    if path:
+        candidate = (dist_dir / path).resolve()
+        try:
+            if candidate.is_relative_to(dist_dir) and candidate.is_file():
+                content_type, _ = mimetypes.guess_type(str(candidate))
+                return FileResponse(open(candidate, "rb"), content_type=content_type or "application/octet-stream")
+        except ValueError:
+            pass
     index_file = dist_dir / "index.html"
     if index_file.is_file():
-        return FileResponse(open(index_file, "rb"), content_type="text/html")
+        return FileResponse(open(index_file, "rb"), content_type="text/html; charset=utf-8")
     return JsonResponse(
         {
             "ok": True,
